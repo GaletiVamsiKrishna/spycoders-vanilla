@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact us | SpyCoders</title>
+    <meta name="description" content="Send the SpyCoders team a message.">
+    <meta name="theme-color" content="#1d4ed8">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/theme-init.js"></script>
+    <script type="module" src="js/pages/contact.js" blocking="render"></script>
+  </head>
+  <body data-page="contact" class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-70 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:shadow">Skip to content</a>
+
+    <!-- js/components/layout.js fills in the header, side nav and footer on every page -->
+    <div id="site-header" class="z-40 lg:sticky lg:top-0"></div>
+    <div id="site-sidebar"></div>
+
+    <!-- lg:pl-64 leaves room for the fixed side nav, which is 64 units wide -->
+    <div class="flex flex-1 flex-col lg:pl-64">
+      <main id="main" class="mx-auto w-full max-w-[104rem] flex-1 px-4 py-4 md:py-6 lg:px-6">
+        <noscript><p class="form-error mb-4">This site needs JavaScript. Please turn it on and reload the page.</p></noscript>
+        <div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
+          <section class="card rounded-xl p-6">
+            <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Contact us</h1>
+            <p class="mt-1 text-sm text-slate-500">Questions about an order or a product? Send us a message.</p>
+
+            <!-- The other forms use js/lib/forms.js. This one is checked by the BROWSER, through the
+                 required, minlength and type="email" attributes. -->
+            <form id="contact-form" class="mt-6 grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="name" class="label label-required">Name</label>
+                <input id="name" name="name" required minlength="2" autocomplete="name" class="input user-invalid:border-red-400">
+              </div>
+              <div>
+                <label for="email" class="label label-required">Email</label>
+                <input id="email" name="email" type="email" required autocomplete="email" class="input user-invalid:border-red-400">
+              </div>
+              <div class="sm:col-span-2">
+                <label for="topic" class="label">Topic</label>
+                <select id="topic" name="topic" class="input">
+                  <option>Order help</option>
+                  <option>Returns &amp; refunds</option>
+                  <option>Product question</option>
+                  <option>Feedback</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label for="message" class="label label-required">Message</label>
+                <textarea id="message" name="message" required minlength="10" rows="5" placeholder="How can we help? (at least 10 characters)" class="input user-invalid:border-red-400"></textarea>
+              </div>
+              <p id="contact-error" class="form-error sm:col-span-2" role="alert"></p>
+              <div class="sm:col-span-2">
+                <button class="btn btn-primary btn-lg" data-busy-text="Sending…"><svg class="icon size-4" aria-hidden="true"><use href="images/icons.svg#send"></use></svg> <span data-label>Send message</span></button>
+                <p class="field-hint">Demo form: your message goes to a public test API that doesn't store it. Don't send anything private.</p>
+              </div>
+            </form>
+          </section>
+
+          <aside class="card h-fit space-y-4 rounded-xl p-6 text-sm">
+            <h2 class="font-semibold text-slate-900 dark:text-white">Other ways to reach us</h2>
+            <address class="space-y-4 not-italic">
+              <p class="flex gap-3"><svg class="icon size-5 text-brand-700 dark:text-brand-500" aria-hidden="true"><use href="images/icons.svg#mail"></use></svg> support@spycoders.dev</p>
+              <p class="flex gap-3"><svg class="icon size-5 text-brand-700 dark:text-brand-500" aria-hidden="true"><use href="images/icons.svg#phone"></use></svg> +91 40 1234 5678</p>
+              <p class="flex gap-3"><svg class="icon size-5 text-brand-700 dark:text-brand-500" aria-hidden="true"><use href="images/icons.svg#clock"></use></svg> 24/7 support</p>
+              <p class="flex gap-3"><svg class="icon size-5 text-brand-700 dark:text-brand-500" aria-hidden="true"><use href="images/icons.svg#map-pin"></use></svg> Hyderabad, India</p>
+            </address>
+          </aside>
+        </div>
+      </main>
+      <div id="site-footer"></div>
+    </div>
+  </body>
+</html>
