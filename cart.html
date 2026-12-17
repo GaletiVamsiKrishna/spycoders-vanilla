@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cart | SpyCoders</title>
+    <meta name="description" content="Your shopping cart.">
+    <meta name="theme-color" content="#1d4ed8">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/theme-init.js"></script>
+    <script type="module" src="js/pages/cart.js" blocking="render"></script>
+  </head>
+  <body data-page="cart" class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-70 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:shadow">Skip to content</a>
+
+    <!-- js/components/layout.js fills in the header, side nav and footer on every page -->
+    <div id="site-header" class="z-40 lg:sticky lg:top-0"></div>
+    <div id="site-sidebar"></div>
+
+    <!-- lg:pl-64 leaves room for the fixed side nav, which is 64 units wide -->
+    <div class="flex flex-1 flex-col lg:pl-64">
+      <main id="main" class="mx-auto w-full max-w-[104rem] flex-1 px-4 py-4 md:py-6 lg:px-6">
+        <noscript><p class="form-error mb-4">This site needs JavaScript. Please turn it on and reload the page.</p></noscript>
+        <div id="cart-empty" hidden></div>
+
+        <div id="cart-filled" hidden>
+          <h1 class="mb-5 text-2xl font-bold text-slate-900 dark:text-white">Shopping Cart</h1>
+          <div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
+            <section aria-label="Cart items" class="card h-fit px-4">
+              <ul id="cart-items" class="divide-y divide-slate-200 dark:divide-slate-800"></ul>
+              <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 py-3 dark:border-slate-800">
+                <a href="shop.html" class="btn btn-ghost btn-sm"><svg class="icon size-4" aria-hidden="true"><use href="images/icons.svg#arrow-left"></use></svg> Continue shopping</a>
+                <button type="button" id="clear-cart" class="btn btn-ghost btn-sm text-red-600"><svg class="icon size-4" aria-hidden="true"><use href="images/icons.svg#trash-2"></use></svg> Clear cart</button>
+              </div>
+            </section>
+
+            <aside aria-labelledby="summary-title" class="card h-fit p-5 xl:sticky xl:top-[calc(var(--header-height)+1rem)] space-y-4">
+              <h2 id="summary-title" class="font-semibold text-slate-900 dark:text-white">Order Summary</h2>
+              <div class="rounded-md bg-brand-50 p-3 text-sm dark:bg-slate-800">
+                <p class="flex items-center gap-2 text-brand-800 dark:text-brand-200"><svg class="icon size-4" aria-hidden="true"><use href="images/icons.svg#truck"></use></svg> <span id="free-shipping"></span></p>
+                <progress id="free-shipping-progress" max="50" value="0" aria-label="Progress to free shipping" class="progress-brand mt-2 block h-1.5 w-full overflow-hidden rounded-full"></progress>
+              </div>
+
+              <form id="coupon-form" hidden>
+                <label for="coupon-code" class="label">Coupon code</label>
+                <div class="flex gap-2">
+                  <input id="coupon-code" name="code" placeholder="Try SAVE10, SPY20, FREESHIP" autocomplete="off" class="input min-w-0 flex-1 uppercase placeholder:normal-case">
+                  <button class="btn btn-outline">Apply</button>
+                </div>
+                <p class="field-error" data-error-for="code" role="alert"></p>
+              </form>
+              <div id="coupon-applied" hidden class="flex items-center justify-between rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-300">
+                <span class="flex items-center gap-2"><svg class="icon size-4" aria-hidden="true"><use href="images/icons.svg#ticket-percent"></use></svg> <span id="coupon-label"></span></span>
+                <button type="button" id="remove-coupon" class="cursor-pointer rounded p-1 hover:bg-emerald-100 dark:hover:bg-emerald-900" aria-label="Remove coupon"><svg class="icon size-4" aria-hidden="true"><use href="images/icons.svg#x"></use></svg></button>
+              </div>
+
+              <div id="totals"></div>
+              <a href="checkout.html" class="btn btn-primary btn-lg w-full"><svg class="icon size-4" aria-hidden="true"><use href="images/icons.svg#lock"></use></svg> Proceed to Checkout</a>
+            </aside>
+          </div>
+        </div>
+      </main>
+      <div id="site-footer"></div>
+    </div>
+  </body>
+</html>
