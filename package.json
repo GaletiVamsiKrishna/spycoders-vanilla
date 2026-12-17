@@ -1,0 +1,16 @@
+{
+  "name": "spycoders-vanilla",
+  "private": true,
+  "version": "1.0.0",
+  "description": "SpyCoders storefront in native HTML5, CSS3, Tailwind CSS 4 and JavaScript.",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "tailwindcss -i css/input.css -o css/styles.css --minify",
+    "check": "node scripts/check-site.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
