@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create account | SpyCoders</title>
+    <meta name="description" content="Create a SpyCoders demo account.">
+    <meta name="theme-color" content="#1d4ed8">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/theme-init.js"></script>
+    <script type="module" src="js/pages/register.js" blocking="render"></script>
+  </head>
+  <body data-page="register" class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-70 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:shadow">Skip to content</a>
+
+    <!-- js/components/layout.js fills in the header, side nav and footer on every page -->
+    <div id="site-header" class="z-40 lg:sticky lg:top-0"></div>
+    <div id="site-sidebar"></div>
+
+    <!-- lg:pl-64 leaves room for the fixed side nav, which is 64 units wide -->
+    <div class="flex flex-1 flex-col lg:pl-64">
+      <main id="main" class="mx-auto w-full max-w-[104rem] flex-1 px-4 py-4 md:py-6 lg:px-6">
+        <noscript><p class="form-error mb-4">This site needs JavaScript. Please turn it on and reload the page.</p></noscript>
+        <div class="mx-auto max-w-md">
+          <div class="card rounded-xl p-6 shadow-sm sm:p-8">
+            <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Create your account</h1>
+            <p class="mt-1 text-sm text-slate-500">Join SpyCoders to check out and see your orders.</p>
+
+            <form id="register-form" class="mt-6 space-y-4">
+              <p class="form-error" data-form-error role="alert"></p>
+              <div>
+                <label for="name" class="label label-required">Full name</label>
+                <input id="name" name="name" type="text" class="input" required autocomplete="name">
+                <p class="field-error" data-error-for="name" role="alert"></p>
+              </div>
+              <div>
+                <label for="email" class="label label-required">Email</label>
+                <input id="email" name="email" type="email" class="input" required autocomplete="email">
+                <p class="field-error" data-error-for="email" role="alert"></p>
+              </div>
+              <div>
+                <label for="password" class="label label-required">Password</label>
+                <input id="password" name="password" type="password" class="input" required autocomplete="new-password">
+                <p class="field-error" data-error-for="password" role="alert"></p>
+                <p class="field-hint" data-hint-for="password">8+ characters with an uppercase letter, a number and a symbol.</p>
+              </div>
+              <div id="strength" hidden aria-live="polite">
+                <div class="flex gap-1">
+                  <span class="h-1 flex-1 rounded-full"></span>
+                  <span class="h-1 flex-1 rounded-full"></span>
+                  <span class="h-1 flex-1 rounded-full"></span>
+                  <span class="h-1 flex-1 rounded-full"></span>
+                </div>
+                <p class="mt-1 text-xs text-slate-500">Password strength: <span id="strength-label"></span></p>
+              </div>
+              <div>
+                <label for="confirm" class="label label-required">Confirm password</label>
+                <input id="confirm" name="confirmPassword" type="password" class="input" required autocomplete="new-password">
+                <p class="field-error" data-error-for="confirmPassword" role="alert"></p>
+              </div>
+              <div>
+                <label class="flex items-start gap-2 text-sm"><input id="terms" type="checkbox" name="acceptTerms" required class="mt-0.5 size-4 accent-brand-700"> I agree to the SpyCoders terms of service and privacy policy.</label>
+                <p class="field-error" data-error-for="acceptTerms" role="alert"></p>
+              </div>
+              <button class="btn btn-primary btn-lg w-full" data-busy-text="Creating account…"><svg class="icon size-4" aria-hidden="true"><use href="images/icons.svg#user-plus"></use></svg> <span data-label>Create account</span></button>
+            </form>
+
+            <p class="mt-6 text-center text-sm text-slate-500">Already have an account? <a data-keep-next href="login.html" class="link">Log in</a></p>
+          </div>
+          <p class="mt-4 text-center text-xs text-slate-500">Demo login: accounts are stored only in this browser. Do not use a real password.</p>
+        </div>
+      </main>
+      <div id="site-footer"></div>
+    </div>
+  </body>
+</html>

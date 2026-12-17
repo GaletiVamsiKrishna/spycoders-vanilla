@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My profile | SpyCoders</title>
+    <meta name="description" content="Your details and preferences.">
+    <meta name="theme-color" content="#1d4ed8">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/theme-init.js"></script>
+    <script type="module" src="js/pages/profile.js" blocking="render"></script>
+  </head>
+  <body data-page="profile" class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-70 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:shadow">Skip to content</a>
+
+    <!-- js/components/layout.js fills in the header, side nav and footer on every page -->
+    <div id="site-header" class="z-40 lg:sticky lg:top-0"></div>
+    <div id="site-sidebar"></div>
+
+    <!-- lg:pl-64 leaves room for the fixed side nav, which is 64 units wide -->
+    <div class="flex flex-1 flex-col lg:pl-64">
+      <main id="main" class="mx-auto w-full max-w-[104rem] flex-1 px-4 py-4 md:py-6 lg:px-6">
+        <noscript><p class="form-error mb-4">This site needs JavaScript. Please turn it on and reload the page.</p></noscript>
+        <!-- Shown by js/pages/profile.js once we know the visitor is logged in -->
+        <div id="account" hidden class="grid gap-6 md:grid-cols-[14rem_minmax(0,1fr)]">
+          <aside class="card h-fit p-2">
+            <p class="px-3 pt-2 pb-3 text-sm">Signed in as <span data-user-name class="block truncate font-semibold text-slate-900 dark:text-white"></span></p>
+            <nav aria-label="Account sections" class="flex gap-1 md:flex-col">
+              <a href="profile.html" aria-current="page" class="flex flex-1 items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-slate-100 aria-[current=page]:bg-brand-50 aria-[current=page]:font-semibold aria-[current=page]:text-brand-700 dark:hover:bg-slate-800 dark:aria-[current=page]:bg-slate-800 dark:aria-[current=page]:text-brand-500"><svg class="icon size-4" aria-hidden="true"><use href="images/icons.svg#user"></use></svg> Profile</a>
+              <a href="orders.html" class="flex flex-1 items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-slate-100 aria-[current=page]:bg-brand-50 aria-[current=page]:font-semibold aria-[current=page]:text-brand-700 dark:hover:bg-slate-800 dark:aria-[current=page]:bg-slate-800 dark:aria-[current=page]:text-brand-500"><svg class="icon size-4" aria-hidden="true"><use href="images/icons.svg#package"></use></svg> Order History</a>
+            </nav>
+          </aside>
+
+          <div class="min-w-0 space-y-6">
+            <section class="card p-6">
+              <h1 class="text-xl font-bold text-slate-900 dark:text-white">My profile</h1>
+              <p id="user-email" class="mt-1 text-sm text-slate-500"></p>
+              <form id="profile-form" class="mt-6 grid gap-4 sm:grid-cols-2">
+                <p class="form-error sm:col-span-2" data-form-error role="alert"></p>
+                <div>
+                  <label for="name" class="label label-required">Full name</label>
+                  <input id="name" name="name" type="text" class="input" required autocomplete="name">
+                  <p class="field-error" data-error-for="name" role="alert"></p>
+                </div>
+                <div>
+                  <label for="phone" class="label">Phone</label>
+                  <input id="phone" name="phone" type="tel" class="input" autocomplete="tel">
+                  <p class="field-error" data-error-for="phone" role="alert"></p>
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="address" class="label">Default address</label>
+                  <textarea id="address" name="address" rows="3" autocomplete="street-address" class="input"></textarea>
+                  <p class="field-error" data-error-for="address" role="alert"></p>
+                </div>
+                <div class="flex justify-end gap-2 sm:col-span-2">
+                  <button type="button" id="discard" class="btn btn-outline">Discard changes</button>
+                  <button class="btn btn-primary"><svg class="icon size-4" aria-hidden="true"><use href="images/icons.svg#save"></use></svg> Save changes</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="card p-6">
+              <h2 class="font-semibold text-slate-900 dark:text-white">Preferences</h2>
+              <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                <div>
+                  <p class="label">Theme</p>
+                  <button type="button" data-toggle-theme class="btn btn-outline">
+                    <svg class="icon size-4 dark:hidden" aria-hidden="true"><use href="images/icons.svg#moon"></use></svg><span class="dark:hidden">Switch to dark</span>
+                    <svg class="icon size-4 hidden dark:block" aria-hidden="true"><use href="images/icons.svg#sun"></use></svg><span class="hidden dark:inline">Switch to light</span>
+                  </button>
+                </div>
+                <div>
+                  <label for="currency" class="label">Display currency</label>
+                  <select id="currency" class="input"></select>
+                  <p class="field-hint">Changes every price in the store. Example: <data data-price value="100"></data></p>
+                </div>
+              </div>
+            </section>
+
+            <section class="card flex items-center justify-between gap-4 p-6">
+              <div>
+                <h2 class="font-semibold text-slate-900 dark:text-white">Sign out</h2>
+                <p class="text-sm text-slate-500">Your cart and wishlist stay on this device.</p>
+              </div>
+              <button type="button" id="log-out" class="btn btn-outline text-red-600"><svg class="icon size-4" aria-hidden="true"><use href="images/icons.svg#log-out"></use></svg> Log out</button>
+            </section>
+          </div>
+        </div>
+      </main>
+      <div id="site-footer"></div>
+    </div>
+  </body>
+</html>
