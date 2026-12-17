@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>All Products | SpyCoders</title>
+    <meta name="description" content="Browse, search, filter and sort every product in the SpyCoders store.">
+    <meta name="theme-color" content="#1d4ed8">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/theme-init.js"></script>
+    <script type="module" src="js/pages/shop.js" blocking="render"></script>
+  </head>
+  <body data-page="shop" class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-70 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:shadow">Skip to content</a>
+
+    <!-- js/components/layout.js fills in the header, side nav and footer on every page -->
+    <div id="site-header" class="z-40 lg:sticky lg:top-0"></div>
+    <div id="site-sidebar"></div>
+
+    <!-- lg:pl-64 leaves room for the fixed side nav, which is 64 units wide -->
+    <div class="flex flex-1 flex-col lg:pl-64">
+      <main id="main" class="mx-auto w-full max-w-[104rem] flex-1 px-4 py-4 md:py-6 lg:px-6">
+        <noscript><p class="form-error mb-4">This site needs JavaScript. Please turn it on and reload the page.</p></noscript>
+        <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h1 id="title" class="text-2xl font-bold text-slate-900 dark:text-white">All Products</h1>
+            <p id="count" class="text-sm text-slate-500" aria-live="polite">&nbsp;</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="sort" class="text-sm whitespace-nowrap text-slate-600 dark:text-slate-400">Sort by</label>
+            <select id="sort" class="input h-9 w-auto px-2">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+              <option value="newest">Newest</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="query" class="sr-only">Search within these products</label>
+        <input id="query" type="search" placeholder="Search within these products…" autocomplete="off" class="input mb-4">
+
+        <button type="button" id="toggle-filters" aria-expanded="false" aria-controls="filters" class="btn btn-outline btn-sm mb-4 xl:hidden">
+          <svg class="icon size-4" aria-hidden="true"><use href="images/icons.svg#sliders-horizontal"></use></svg> Filters <span id="filter-count"></span>
+        </button>
+
+        <div class="grid gap-6 xl:grid-cols-[13rem_minmax(0,1fr)]">
+          <aside id="filters" aria-label="Filters" class="card hidden h-fit p-4 xl:block">
+            <form class="space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-semibold text-slate-900 dark:text-white">Filters</h2>
+                <button type="reset" class="link flex cursor-pointer items-center gap-1 text-xs"><svg class="icon size-3" aria-hidden="true"><use href="images/icons.svg#rotate-ccw"></use></svg> Reset</button>
+              </div>
+              <fieldset class="border-b border-slate-200 pb-4 dark:border-slate-800">
+                <legend class="mb-2 text-sm font-semibold text-slate-900 dark:text-white">Category</legend>
+                <div id="category-filters" class="space-y-1.5"></div>
+              </fieldset>
+              <fieldset class="border-b border-slate-200 pb-4 dark:border-slate-800">
+                <legend class="mb-2 text-sm font-semibold text-slate-900 dark:text-white">Price</legend>
+                <label for="max-price" class="sr-only">Maximum price</label>
+                <select id="max-price" name="maxPrice" class="input">
+                  <option value="">Any price</option>
+                  <option value="25">Under $25</option>
+                  <option value="50">Under $50</option>
+                  <option value="100">Under $100</option>
+                  <option value="500">Under $500</option>
+                  <option value="1000">Under $1,000</option>
+                </select>
+              </fieldset>
+              <fieldset class="border-b border-slate-200 pb-4 dark:border-slate-800">
+                <legend class="mb-2 text-sm font-semibold text-slate-900 dark:text-white">Customer rating</legend>
+                <div class="space-y-1.5">
+                  <label class="flex cursor-pointer items-center gap-2 text-sm"><input type="radio" name="minRating" value="0" checked class="size-4 accent-brand-700"> Any rating</label>
+                  <label class="flex cursor-pointer items-center gap-2 text-sm"><input type="radio" name="minRating" value="3" class="size-4 accent-brand-700"> 3 ★ &amp; up</label>
+                  <label class="flex cursor-pointer items-center gap-2 text-sm"><input type="radio" name="minRating" value="4" class="size-4 accent-brand-700"> 4 ★ &amp; up</label>
+                  <label class="flex cursor-pointer items-center gap-2 text-sm"><input type="radio" name="minRating" value="4.5" class="size-4 accent-brand-700"> 4.5 ★ &amp; up</label>
+                </div>
+              </fieldset>
+              <label class="flex cursor-pointer items-center gap-2 text-sm"><input type="checkbox" name="inStockOnly" class="size-4 accent-brand-700"> In stock only</label>
+            </form>
+          </aside>
+          <section id="results" aria-label="Products"></section>
+        </div>
+      </main>
+      <div id="site-footer"></div>
+    </div>
+  </body>
+</html>

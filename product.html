@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Product | SpyCoders</title>
+    <meta name="description" content="Product details, price and stock.">
+    <meta name="theme-color" content="#1d4ed8">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/theme-init.js"></script>
+    <script type="module" src="js/pages/product.js" blocking="render"></script>
+  </head>
+  <body data-page="product" class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-70 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:shadow">Skip to content</a>
+
+    <!-- js/components/layout.js fills in the header, side nav and footer on every page -->
+    <div id="site-header" class="z-40 lg:sticky lg:top-0"></div>
+    <div id="site-sidebar"></div>
+
+    <!-- lg:pl-64 leaves room for the fixed side nav, which is 64 units wide -->
+    <div class="flex flex-1 flex-col lg:pl-64">
+      <main id="main" class="mx-auto w-full max-w-[104rem] flex-1 px-4 py-4 md:py-6 lg:px-6">
+        <noscript><p class="form-error mb-4">This site needs JavaScript. Please turn it on and reload the page.</p></noscript>
+        <div id="product"></div>
+
+        <section id="related-section" aria-labelledby="related-title" class="mt-12" hidden>
+          <div class="mb-3 flex items-end justify-between">
+            <h2 id="related-title" class="text-lg font-semibold text-slate-900 dark:text-white">You may also like</h2>
+            <a id="related-link" href="shop.html" class="link text-sm">View All</a>
+          </div>
+          <div id="related"></div>
+        </section>
+      </main>
+      <div id="site-footer"></div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Category | SpyCoders</title>
+    <meta name="description" content="Products in one category of the SpyCoders store.">
+    <meta name="theme-color" content="#1d4ed8">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/theme-init.js"></script>
+    <script type="module" src="js/pages/category.js" blocking="render"></script>
+  </head>
+  <body data-page="category" class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-70 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:shadow">Skip to content</a>
+
+    <!-- js/components/layout.js fills in the header, side nav and footer on every page -->
+    <div id="site-header" class="z-40 lg:sticky lg:top-0"></div>
+    <div id="site-sidebar"></div>
+
+    <!-- lg:pl-64 leaves room for the fixed side nav, which is 64 units wide -->
+    <div class="flex flex-1 flex-col lg:pl-64">
+      <main id="main" class="mx-auto w-full max-w-[104rem] flex-1 px-4 py-4 md:py-6 lg:px-6">
+        <noscript><p class="form-error mb-4">This site needs JavaScript. Please turn it on and reload the page.</p></noscript>
+        <nav aria-label="Breadcrumb" class="mb-3 flex items-center gap-1 text-sm text-slate-500">
+          <a href="index.html" class="hover:text-brand-700">Home</a>
+          <svg class="icon size-3.5" aria-hidden="true"><use href="images/icons.svg#chevron-right"></use></svg>
+          <span data-category-name class="text-slate-800 dark:text-slate-200" aria-current="page">…</span>
+        </nav>
+
+        <div class="card mb-5 flex flex-wrap items-center justify-between gap-3 p-4">
+          <div class="flex items-center gap-3">
+            <div id="category-icon" class="grid size-12 place-items-center rounded-full bg-brand-50 text-brand-700 dark:bg-brand-800/30 dark:text-brand-200"></div>
+            <div>
+              <h1 data-category-name class="text-xl font-bold text-slate-900 dark:text-white">…</h1>
+              <p id="count" class="text-sm text-slate-500" aria-live="polite">&nbsp;</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="sort" class="text-sm whitespace-nowrap text-slate-600 dark:text-slate-400">Sort by</label>
+            <select id="sort" class="input h-9 w-auto px-2">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+              <option value="newest">Newest</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="results"></div>
+      </main>
+      <div id="site-footer"></div>
+    </div>
+  </body>
+</html>
