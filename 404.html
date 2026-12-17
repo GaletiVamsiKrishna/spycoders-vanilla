@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page not found | SpyCoders</title>
+    <meta name="description" content="This page does not exist.">
+    <meta name="theme-color" content="#1d4ed8">
+    <script>
+      // This page is shown for ANY wrong address, such as /a/b/c, where "css/styles.css" would
+      // point to /a/b/css. <base> makes links start at the site's root folder again. On GitHub
+      // Pages that root is /repository-name/.
+      const base = document.createElement('base');
+      base.href = location.hostname.endsWith('.github.io') ? `/${location.pathname.split('/')[1]}/` : '/';
+      document.head.append(base);
+    </script>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/theme-init.js"></script>
+    <script type="module" src="js/pages/404.js" blocking="render"></script>
+  </head>
+  <body data-page="404" class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-70 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:shadow">Skip to content</a>
+
+    <!-- js/components/layout.js fills in the header, side nav and footer on every page -->
+    <div id="site-header" class="z-40 lg:sticky lg:top-0"></div>
+    <div id="site-sidebar"></div>
+
+    <!-- lg:pl-64 leaves room for the fixed side nav, which is 64 units wide -->
+    <div class="flex flex-1 flex-col lg:pl-64">
+      <main id="main" class="mx-auto w-full max-w-[104rem] flex-1 px-4 py-4 md:py-6 lg:px-6">
+        <noscript><p class="form-error mb-4">This site needs JavaScript. Please turn it on and reload the page.</p></noscript>
+        <div class="flex flex-col items-center py-16 text-center">
+          <p class="text-7xl font-extrabold text-brand-700 dark:text-brand-500">404</p>
+          <h1 class="mt-4 text-2xl font-bold text-slate-900 dark:text-white">Page not found</h1>
+          <p class="mt-2 max-w-md text-slate-600 dark:text-slate-400">We couldn't find <code id="path" class="rounded bg-slate-100 px-1 font-mono text-sm break-all dark:bg-slate-800">this page</code>. It may have moved or never existed.</p>
+          <div class="mt-6 flex gap-3">
+            <button type="button" id="go-back" class="btn btn-outline"><svg class="icon size-4" aria-hidden="true"><use href="images/icons.svg#arrow-left"></use></svg> Go back</button>
+            <a href="index.html" class="btn btn-primary"><svg class="icon size-4" aria-hidden="true"><use href="images/icons.svg#house"></use></svg> Home</a>
+          </div>
+        </div>
+      </main>
+      <div id="site-footer"></div>
+    </div>
+  </body>
+</html>
