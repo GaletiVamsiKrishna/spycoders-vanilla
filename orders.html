@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My orders | SpyCoders</title>
+    <meta name="description" content="Your order history.">
+    <meta name="theme-color" content="#1d4ed8">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/theme-init.js"></script>
+    <script type="module" src="js/pages/orders.js" blocking="render"></script>
+  </head>
+  <body data-page="orders" class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-70 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:shadow">Skip to content</a>
+
+    <!-- js/components/layout.js fills in the header, side nav and footer on every page -->
+    <div id="site-header" class="z-40 lg:sticky lg:top-0"></div>
+    <div id="site-sidebar"></div>
+
+    <!-- lg:pl-64 leaves room for the fixed side nav, which is 64 units wide -->
+    <div class="flex flex-1 flex-col lg:pl-64">
+      <main id="main" class="mx-auto w-full max-w-[104rem] flex-1 px-4 py-4 md:py-6 lg:px-6">
+        <noscript><p class="form-error mb-4">This site needs JavaScript. Please turn it on and reload the page.</p></noscript>
+        <!-- Shown by js/pages/orders.js once we know the visitor is logged in -->
+        <div id="account" hidden class="grid gap-6 md:grid-cols-[14rem_minmax(0,1fr)]">
+          <aside class="card h-fit p-2">
+            <p class="px-3 pt-2 pb-3 text-sm">Signed in as <span data-user-name class="block truncate font-semibold text-slate-900 dark:text-white"></span></p>
+            <nav aria-label="Account sections" class="flex gap-1 md:flex-col">
+              <a href="profile.html" class="flex flex-1 items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-slate-100 aria-[current=page]:bg-brand-50 aria-[current=page]:font-semibold aria-[current=page]:text-brand-700 dark:hover:bg-slate-800 dark:aria-[current=page]:bg-slate-800 dark:aria-[current=page]:text-brand-500"><svg class="icon size-4" aria-hidden="true"><use href="images/icons.svg#user"></use></svg> Profile</a>
+              <a href="orders.html" aria-current="page" class="flex flex-1 items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-slate-100 aria-[current=page]:bg-brand-50 aria-[current=page]:font-semibold aria-[current=page]:text-brand-700 dark:hover:bg-slate-800 dark:aria-[current=page]:bg-slate-800 dark:aria-[current=page]:text-brand-500"><svg class="icon size-4" aria-hidden="true"><use href="images/icons.svg#package"></use></svg> Order History</a>
+            </nav>
+          </aside>
+
+          <div class="min-w-0">
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <h1 class="text-xl font-bold text-slate-900 dark:text-white">Order history</h1>
+              <div class="flex items-center gap-3 text-xs text-slate-500">
+                <span id="updated" role="status"></span>
+                <button type="button" id="refresh" class="btn btn-outline btn-sm" aria-label="Refresh orders"><svg class="icon size-4" aria-hidden="true"><use href="images/icons.svg#refresh-cw"></use></svg></button>
+              </div>
+            </div>
+            <div id="orders"></div>
+          </div>
+        </div>
+      </main>
+      <div id="site-footer"></div>
+    </div>
+  </body>
+</html>

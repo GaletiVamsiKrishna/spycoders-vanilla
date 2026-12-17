@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Checkout | SpyCoders</title>
+    <meta name="description" content="Demo checkout. No payment is taken.">
+    <meta name="theme-color" content="#1d4ed8">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/theme-init.js"></script>
+    <script type="module" src="js/pages/checkout.js" blocking="render"></script>
+  </head>
+  <body data-page="checkout" class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-70 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:shadow">Skip to content</a>
+
+    <!-- js/components/layout.js fills in the header, side nav and footer on every page -->
+    <div id="site-header" class="z-40 lg:sticky lg:top-0"></div>
+    <div id="site-sidebar"></div>
+
+    <!-- lg:pl-64 leaves room for the fixed side nav, which is 64 units wide -->
+    <div class="flex flex-1 flex-col lg:pl-64">
+      <main id="main" class="mx-auto w-full max-w-[104rem] flex-1 px-4 py-4 md:py-6 lg:px-6">
+        <noscript><p class="form-error mb-4">This site needs JavaScript. Please turn it on and reload the page.</p></noscript>
+        <!-- js/pages/checkout.js shows one of these two blocks: a message, or the checkout itself -->
+        <div id="checkout-message"></div>
+
+        <div id="checkout" hidden>
+          <h1 class="mb-4 text-2xl font-bold text-slate-900 dark:text-white">Checkout</h1>
+          <div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
+            <section class="card p-5 sm:p-6">
+              <ol class="mb-6 flex items-center gap-2" aria-label="Checkout progress">
+                <li class="group flex items-center gap-2 flex-1" data-state="todo">
+                  <button type="button" data-go-to="shipping" class="flex cursor-pointer items-center gap-2 text-sm disabled:cursor-default">
+                    <span class="grid size-8 shrink-0 place-items-center rounded-full border-2 border-slate-300 text-sm font-semibold text-slate-400 group-data-[state=current]:border-brand-700 group-data-[state=current]:text-brand-700 group-data-[state=done]:border-brand-700 group-data-[state=done]:bg-brand-700 group-data-[state=done]:text-white dark:border-slate-600 dark:group-data-[state=current]:text-brand-500">
+                      <span class="group-data-[state=done]:hidden">1</span><svg class="icon size-4 hidden group-data-[state=done]:block" aria-hidden="true"><use href="images/icons.svg#check"></use></svg>
+                    </span>
+                    <span class="hidden font-medium text-slate-500 group-data-[state=current]:text-slate-900 sm:inline dark:group-data-[state=current]:text-white">Shipping</span>
+                  </button>
+                  <span class="h-0.5 flex-1 rounded bg-slate-200 group-data-[state=done]:bg-brand-700 dark:bg-slate-700" aria-hidden="true"></span>
+                </li>
+                <li class="group flex items-center gap-2 flex-1" data-state="todo">
+                  <button type="button" data-go-to="payment" class="flex cursor-pointer items-center gap-2 text-sm disabled:cursor-default">
+                    <span class="grid size-8 shrink-0 place-items-center rounded-full border-2 border-slate-300 text-sm font-semibold text-slate-400 group-data-[state=current]:border-brand-700 group-data-[state=current]:text-brand-700 group-data-[state=done]:border-brand-700 group-data-[state=done]:bg-brand-700 group-data-[state=done]:text-white dark:border-slate-600 dark:group-data-[state=current]:text-brand-500">
+                      <span class="group-data-[state=done]:hidden">2</span><svg class="icon size-4 hidden group-data-[state=done]:block" aria-hidden="true"><use href="images/icons.svg#check"></use></svg>
+                    </span>
+                    <span class="hidden font-medium text-slate-500 group-data-[state=current]:text-slate-900 sm:inline dark:group-data-[state=current]:text-white">Payment</span>
+                  </button>
+                  <span class="h-0.5 flex-1 rounded bg-slate-200 group-data-[state=done]:bg-brand-700 dark:bg-slate-700" aria-hidden="true"></span>
+                </li>
+                <li class="group flex items-center gap-2" data-state="todo">
+                  <button type="button" data-go-to="review" class="flex cursor-pointer items-center gap-2 text-sm disabled:cursor-default">
+                    <span class="grid size-8 shrink-0 place-items-center rounded-full border-2 border-slate-300 text-sm font-semibold text-slate-400 group-data-[state=current]:border-brand-700 group-data-[state=current]:text-brand-700 group-data-[state=done]:border-brand-700 group-data-[state=done]:bg-brand-700 group-data-[state=done]:text-white dark:border-slate-600 dark:group-data-[state=current]:text-brand-500">
+                      <span class="group-data-[state=done]:hidden">3</span><svg class="icon size-4 hidden group-data-[state=done]:block" aria-hidden="true"><use href="images/icons.svg#check"></use></svg>
+                    </span>
+                    <span class="hidden font-medium text-slate-500 group-data-[state=current]:text-slate-900 sm:inline dark:group-data-[state=current]:text-white">Review</span>
+                  </button>
+                </li>
+              </ol>
+
+              <!-- Step 1 -->
+              <form id="shipping" data-step class="space-y-4">
+                <h2 class="text-lg font-semibold text-slate-900 dark:text-white" tabindex="-1">Shipping address</h2>
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label for="ship-name" class="label label-required">Full name</label>
+                    <input id="ship-name" name="fullName" type="text" class="input" required autocomplete="name">
+                    <p class="field-error" data-error-for="fullName" role="alert"></p>
+                  </div>
+                  <div>
+                    <label for="ship-phone" class="label label-required">Phone</label>
+                    <input id="ship-phone" name="phone" type="tel" class="input" required autocomplete="tel">
+                    <p class="field-error" data-error-for="phone" role="alert"></p>
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label for="ship-email" class="label label-required">Email</label>
+                    <input id="ship-email" name="email" type="email" class="input" required autocomplete="email">
+                    <p class="field-error" data-error-for="email" role="alert"></p>
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label for="ship-address" class="label label-required">Street address</label>
+                    <input id="ship-address" name="address" type="text" class="input" required autocomplete="street-address">
+                    <p class="field-error" data-error-for="address" role="alert"></p>
+                  </div>
+                  <div>
+                    <label for="ship-city" class="label label-required">City</label>
+                    <input id="ship-city" name="city" type="text" class="input" required autocomplete="address-level2">
+                    <p class="field-error" data-error-for="city" role="alert"></p>
+                  </div>
+                  <div>
+                    <label for="ship-postal" class="label label-required">Postal code</label>
+                    <input id="ship-postal" name="postalCode" type="text" class="input" required autocomplete="postal-code">
+                    <p class="field-error" data-error-for="postalCode" role="alert"></p>
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label for="ship-country" class="label label-required">Country</label>
+                    <select id="ship-country" name="country" required autocomplete="country-name" class="input">
+                      <option value="">Select a country…</option>
+                      <option>India</option>
+                      <option>United States</option>
+                      <option>United Kingdom</option>
+                      <option>Canada</option>
+                      <option>Australia</option>
+                    </select>
+                    <p class="field-error" data-error-for="country" role="alert"></p>
+                  </div>
+                </div>
+                <fieldset>
+                  <legend class="label">Delivery method</legend>
+                  <div class="grid gap-3 sm:grid-cols-2">
+                    <label class="choice">
+                      <input type="radio" name="deliveryMethod" value="standard" checked class="mt-1 accent-brand-700">
+                      <span><span class="block text-sm font-medium">Standard delivery</span><span class="text-xs text-slate-500">3–5 business days · Free over $50</span></span>
+                    </label>
+                    <label class="choice">
+                      <input type="radio" name="deliveryMethod" value="express" class="mt-1 accent-brand-700">
+                      <span><span class="block text-sm font-medium">Express delivery</span><span class="text-xs text-slate-500">1–2 business days · +<data data-price value="9.99"></data></span></span>
+                    </label>
+                  </div>
+                </fieldset>
+                <div>
+                  <label for="ship-notes" class="label">Delivery notes (optional)</label>
+                  <textarea id="ship-notes" name="deliveryNotes" rows="3" class="input"></textarea>
+                  <p class="field-error" data-error-for="deliveryNotes" role="alert"></p>
+                  <p class="field-hint" data-hint-for="deliveryNotes">E.g. leave with the security guard.</p>
+                </div>
+                <div class="flex justify-end">
+                  <button class="btn btn-primary btn-lg">Continue to payment <svg class="icon size-4" aria-hidden="true"><use href="images/icons.svg#arrow-right"></use></svg></button>
+                </div>
+              </form>
+
+              <!-- Step 2 -->
+              <form id="payment" data-step hidden class="space-y-4">
+                <h2 class="text-lg font-semibold text-slate-900 dark:text-white" tabindex="-1">Payment method</h2>
+                <p class="flex items-start gap-2 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-200">
+                  <svg class="icon mt-0.5 size-4" aria-hidden="true"><use href="images/icons.svg#shield-alert"></use></svg> Demo checkout: no real payment is taken. Use test values such as 4242 4242 4242 4242.
+                </p>
+                <fieldset class="grid gap-3 sm:grid-cols-3">
+                  <legend class="sr-only">Choose a payment method</legend>
+                  <label class="choice items-center"><input type="radio" name="method" value="card" checked class="accent-brand-700"><svg class="icon size-5 text-slate-500" aria-hidden="true"><use href="images/icons.svg#credit-card"></use></svg><span class="text-sm font-medium">Credit / Debit card</span></label>
+                  <label class="choice items-center"><input type="radio" name="method" value="upi" class="accent-brand-700"><svg class="icon size-5 text-slate-500" aria-hidden="true"><use href="images/icons.svg#smartphone"></use></svg><span class="text-sm font-medium">UPI</span></label>
+                  <label class="choice items-center"><input type="radio" name="method" value="cod" class="accent-brand-700"><svg class="icon size-5 text-slate-500" aria-hidden="true"><use href="images/icons.svg#banknote"></use></svg><span class="text-sm font-medium">Cash on delivery</span></label>
+                </fieldset>
+
+                <div data-method="card" class="grid gap-4 sm:grid-cols-2">
+                  <div class="sm:col-span-2">
+                    <label for="card-name" class="label label-required">Name on card</label>
+                    <input id="card-name" name="cardName" type="text" class="input" required autocomplete="off">
+                    <p class="field-error" data-error-for="cardName" role="alert"></p>
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label for="card-number" class="label label-required">Card number</label>
+                    <input id="card-number" name="cardNumber" type="text" class="input" required inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242">
+                    <p class="field-error" data-error-for="cardNumber" role="alert"></p>
+                  </div>
+                  <div>
+                    <label for="card-expiry" class="label label-required">Expiry (MM/YY)</label>
+                    <input id="card-expiry" name="expiry" type="text" class="input" required autocomplete="off" placeholder="08/29">
+                    <p class="field-error" data-error-for="expiry" role="alert"></p>
+                  </div>
+                  <div>
+                    <label for="card-cvv" class="label label-required">CVV</label>
+                    <input id="card-cvv" name="cvv" type="password" class="input" required inputmode="numeric" autocomplete="off">
+                    <p class="field-error" data-error-for="cvv" role="alert"></p>
+                  </div>
+                </div>
+                <div data-method="upi" hidden>
+                  <div>
+                    <label for="upi-id" class="label label-required">UPI ID</label>
+                    <input id="upi-id" name="upiId" type="text" class="input" required placeholder="yourname@okbank" autocomplete="off">
+                    <p class="field-error" data-error-for="upiId" role="alert"></p>
+                  </div>
+                </div>
+                <p data-method="cod" hidden class="text-sm text-slate-600 dark:text-slate-400">Pay in cash when your order arrives.</p>
+
+                <div class="flex justify-between">
+                  <button type="button" data-go-to="shipping" class="btn btn-outline"><svg class="icon size-4" aria-hidden="true"><use href="images/icons.svg#arrow-left"></use></svg> Back</button>
+                  <button class="btn btn-primary btn-lg">Review order <svg class="icon size-4" aria-hidden="true"><use href="images/icons.svg#arrow-right"></use></svg></button>
+                </div>
+              </form>
+
+              <!-- Step 3 -->
+              <form id="review" data-step hidden class="space-y-4">
+                <h2 class="text-lg font-semibold text-slate-900 dark:text-white" tabindex="-1">Review your order</h2>
+                <section class="rounded-md border border-slate-200 p-4 dark:border-slate-700">
+                  <div class="mb-2 flex items-center justify-between"><h3 class="font-medium text-slate-900 dark:text-white">Ship to</h3><button type="button" data-go-to="shipping" class="link flex cursor-pointer items-center gap-1 text-sm"><svg class="icon size-3.5" aria-hidden="true"><use href="images/icons.svg#pencil"></use></svg> Edit</button></div>
+                  <div id="review-shipping" class="text-sm text-slate-600 dark:text-slate-300"></div>
+                </section>
+                <section class="rounded-md border border-slate-200 p-4 dark:border-slate-700">
+                  <div class="mb-2 flex items-center justify-between"><h3 class="font-medium text-slate-900 dark:text-white">Payment</h3><button type="button" data-go-to="payment" class="link flex cursor-pointer items-center gap-1 text-sm"><svg class="icon size-3.5" aria-hidden="true"><use href="images/icons.svg#pencil"></use></svg> Edit</button></div>
+                  <p id="review-payment" class="text-sm text-slate-600 dark:text-slate-300"></p>
+                </section>
+                <p class="form-error" data-form-error role="alert"></p>
+                <div class="flex justify-between">
+                  <button type="button" data-go-to="payment" class="btn btn-outline"><svg class="icon size-4" aria-hidden="true"><use href="images/icons.svg#arrow-left"></use></svg> Back</button>
+                  <button class="btn btn-primary btn-lg" data-busy-text="Placing order…"><svg class="icon size-4" aria-hidden="true"><use href="images/icons.svg#lock"></use></svg> <span data-label>Place order</span></button>
+                </div>
+              </form>
+            </section>
+
+            <aside aria-labelledby="summary-title" class="card h-fit p-5 xl:sticky xl:top-[calc(var(--header-height)+1rem)]">
+              <h2 id="summary-title" class="mb-3 font-semibold text-slate-900 dark:text-white">Order summary</h2>
+              <ul id="summary-items" class="mb-4 max-h-64 space-y-3 overflow-y-auto pt-2 pr-2"></ul>
+              <div id="totals"></div>
+            </aside>
+          </div>
+        </div>
+      </main>
+      <div id="site-footer"></div>
+    </div>
+  </body>
+</html>

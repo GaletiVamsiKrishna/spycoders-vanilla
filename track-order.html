@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Track order | SpyCoders</title>
+    <meta name="description" content="Follow your order from the warehouse to your door.">
+    <meta name="theme-color" content="#1d4ed8">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/theme-init.js"></script>
+    <script type="module" src="js/pages/track-order.js" blocking="render"></script>
+  </head>
+  <body data-page="track-order" class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-70 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:shadow">Skip to content</a>
+
+    <!-- js/components/layout.js fills in the header, side nav and footer on every page -->
+    <div id="site-header" class="z-40 lg:sticky lg:top-0"></div>
+    <div id="site-sidebar"></div>
+
+    <!-- lg:pl-64 leaves room for the fixed side nav, which is 64 units wide -->
+    <div class="flex flex-1 flex-col lg:pl-64">
+      <main id="main" class="mx-auto w-full max-w-[104rem] flex-1 px-4 py-4 md:py-6 lg:px-6">
+        <noscript><p class="form-error mb-4">This site needs JavaScript. Please turn it on and reload the page.</p></noscript>
+        <div class="mx-auto max-w-2xl">
+          <div class="card rounded-xl p-6">
+            <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Track your order</h1>
+            <p class="mt-1 text-sm text-slate-500">Enter the order number from your confirmation (try <code class="font-mono">SC-100245</code>).</p>
+            <form id="track-form" class="mt-4 flex gap-2">
+              <label for="order" class="sr-only">Order number</label>
+              <input id="order" name="order" required placeholder="e.g. SC-123456" autocomplete="off" class="input h-11 min-w-0 flex-1 font-mono uppercase placeholder:font-sans placeholder:normal-case">
+              <button class="btn btn-primary h-11 px-6"><svg class="icon size-4" aria-hidden="true"><use href="images/icons.svg#search"></use></svg> Track</button>
+            </form>
+          </div>
+          <div id="result" class="mt-6" aria-live="polite">
+            <div class="flex flex-col items-center py-10 text-center text-slate-500">
+              <svg class="icon size-10" aria-hidden="true"><use href="images/icons.svg#package-search"></use></svg>
+              <p class="mt-2 text-sm">Your order status will appear here.</p>
+            </div>
+          </div>
+        </div>
+      </main>
+      <div id="site-footer"></div>
+    </div>
+  </body>
+</html>
