@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "electronics",
+    "name": "Electronics",
+    "shortName": "Electronics",
+    "icon": "smartphone",
+    "image": "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/thumbnail.webp",
+    "productCount": 10
+  },
+  {
+    "slug": "fashion",
+    "name": "Fashion",
+    "shortName": "Fashion",
+    "icon": "shirt",
+    "image": "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/thumbnail.webp",
+    "productCount": 9
+  },
+  {
+    "slug": "home-living",
+    "name": "Home & Living",
+    "shortName": "Home & Living",
+    "icon": "sofa",
+    "image": "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-sofa/thumbnail.webp",
+    "productCount": 8
+  },
+  {
+    "slug": "beauty",
+    "name": "Beauty & Personal Care",
+    "shortName": "Beauty",
+    "icon": "sparkles",
+    "image": "https://cdn.dummyjson.com/product-images/beauty/eyeshadow-palette-with-mirror/thumbnail.webp",
+    "productCount": 6
+  },
+  {
+    "slug": "sports",
+    "name": "Sports & Outdoors",
+    "shortName": "Sports",
+    "icon": "dumbbell",
+    "image": "https://cdn.dummyjson.com/product-images/sports-accessories/basketball/thumbnail.webp",
+    "productCount": 6
+  },
+  {
+    "slug": "toys-games",
+    "name": "Toys & Games",
+    "shortName": "Toys & Games",
+    "icon": "toy-brick",
+    "image": "images/products/teddy-bear.svg",
+    "productCount": 5
+  },
+  {
+    "slug": "automotive",
+    "name": "Automotive",
+    "shortName": "Automotive",
+    "icon": "car",
+    "image": "https://cdn.dummyjson.com/product-images/motorcycle/kawasaki-z800/thumbnail.webp",
+    "productCount": 4
+  },
+  {
+    "slug": "books-stationery",
+    "name": "Books & Stationery",
+    "shortName": "Books",
+    "icon": "book-open",
+    "image": "images/products/book-stack.svg",
+    "productCount": 5
+  },
+  {
+    "slug": "health-wellness",
+    "name": "Health & Wellness",
+    "shortName": "Health",
+    "icon": "heart-pulse",
+    "image": "https://cdn.dummyjson.com/product-images/groceries/protein-powder/thumbnail.webp",
+    "productCount": 5
+  }
+]
